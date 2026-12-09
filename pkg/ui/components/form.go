@@ -41,14 +41,6 @@ type (
 		Value     string
 		Help      string
 	}
-
-	CheckboxParams struct {
-		Form      form.Form
-		FormField string
-		Name      string
-		Label     string
-		Checked   bool
-	}
 )
 
 func ControlGroup(controls ...Node) Node {
@@ -109,50 +101,6 @@ func Radios(el OptionsParams) Node {
 		Div(
 			Class("radios"),
 			buttons,
-		),
-		formFieldErrors(el.Form, el.FormField),
-	)
-}
-
-func SelectList(el OptionsParams) Node {
-	buttons := make(Group, len(el.Options))
-	for i, opt := range el.Options {
-		buttons[i] = Option(
-			Text(opt.Label),
-			Value(opt.Value),
-			If(opt.Value == el.Value, Attr("selected")),
-		)
-	}
-
-	return Div(
-		Class("control field"),
-		Label(Class("label"), Text(el.Label)),
-		Div(
-			Class("select"),
-			Select(
-				Name(el.Name),
-				buttons,
-			),
-		),
-		formFieldErrors(el.Form, el.FormField),
-	)
-}
-
-func Checkbox(el CheckboxParams) Node {
-	return Div(
-		Class("field"),
-		Div(
-			Class("control"),
-			Label(
-				Class("checkbox"),
-				Input(
-					Type("checkbox"),
-					Name(el.Name),
-					If(el.Checked, Checked()),
-					Value("true"),
-				),
-				Text(" "+el.Label),
-			),
 		),
 		formFieldErrors(el.Form, el.FormField),
 	)
@@ -247,14 +195,6 @@ func CSRF(r *ui.Request) Node {
 
 func FormButton(class, label string) Node {
 	return Button(
-		Class("button "+class),
-		Text(label),
-	)
-}
-
-func ButtonLink(href, class, label string) Node {
-	return A(
-		Href(href),
 		Class("button "+class),
 		Text(label),
 	)

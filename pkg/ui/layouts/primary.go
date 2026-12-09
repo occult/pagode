@@ -1,7 +1,6 @@
 package layouts
 
 import (
-	"github.com/occult/pagode/ent/admin"
 	"github.com/occult/pagode/pkg/routenames"
 	"github.com/occult/pagode/pkg/ui"
 	"github.com/occult/pagode/pkg/ui/cache"
@@ -133,39 +132,6 @@ func search(r *ui.Request) Node {
 }
 
 func sidebarMenu(r *ui.Request) Node {
-	adminSubMenu := func() Node {
-		entityTypeNames := admin.GetEntityTypeNames()
-		entityTypeLinks := make(Group, len(entityTypeNames))
-		for _, n := range entityTypeNames {
-			entityTypeLinks = append(entityTypeLinks, MenuLink(r, n, routenames.AdminEntityList(n)))
-		}
-
-		return Group{
-			P(
-				Class("menu-label"),
-				Text("Entities"),
-			),
-			Ul(
-				Class("menu-list"),
-				entityTypeLinks,
-			),
-			P(
-				Class("menu-label"),
-				Text("Monitoring"),
-			),
-			Ul(
-				Class("menu-list"),
-				Li(
-					A(
-						Href(r.Path(routenames.AdminTasks)),
-						Text("Tasks"),
-						Target("_blank"),
-					),
-				),
-			),
-		}
-	}
-
 	return Aside(
 		Class("menu"),
 		HxBoost(),
@@ -193,6 +159,5 @@ func sidebarMenu(r *ui.Request) Node {
 			If(!r.IsAuth, MenuLink(r, "Register", routenames.Register)),
 			If(!r.IsAuth, MenuLink(r, "Forgot password", routenames.ForgotPasswordSubmit)),
 		),
-		Iff(r.IsAdmin, adminSubMenu),
 	)
 }

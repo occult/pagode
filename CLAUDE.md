@@ -24,7 +24,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Database & ORM
 - `make ent-gen` - Generate Ent ORM code (run after schema changes)
 - `make ent-new name=Entity` - Create new Ent entity
-- `make ent-install` - Install Ent code generation tools
 
 ### Frontend Development
 Frontend assets are built automatically when the app starts. Vite handles hot module replacement for React components.
@@ -38,7 +37,7 @@ All application dependencies are managed through a service container (`pkg/servi
 - Available in handler `Init()` methods for dependency injection
 
 ### Directory Structure
-- `cmd/` - Application entry points (`web/` for main app, `admin/` for CLI tools)
+- `cmd/` - Application entry points (`web/` for main app, `admin/` for the CLI that creates an admin user)
 - `pkg/handlers/` - HTTP request handlers with route registration
 - `pkg/middleware/` - Custom middleware
 - `pkg/services/` - Service container and business logic
@@ -55,10 +54,9 @@ All application dependencies are managed through a service container (`pkg/servi
 
 ### Authentication & Authorization
 - Session-based auth with JWT email verification
-- `middleware.RequireAuthentication()` and `middleware.RequireAdmin()` for route protection
+- `middleware.RequireAuthentication()` for route protection
 - `middleware.RequirePaidUser()` for premium content protection
-- User entity has `Admin` boolean field for admin access
-- Admin panel auto-generated for all Ent entities
+- User entity has `Admin` boolean field, used for chat moderation
 
 ### Payment Integration
 - Comprehensive Stripe integration for subscriptions and one-time payments
@@ -91,7 +89,6 @@ All application dependencies are managed through a service container (`pkg/servi
 ### Background Tasks
 - Uses Backlite (SQLite-based task queues)
 - Register queues in `pkg/tasks/register.go`
-- Admin UI available for monitoring tasks
 - Task dispatcher starts automatically with app
 
 ### Forms & Validation
@@ -114,7 +111,6 @@ Key config paths:
 When modifying Ent schemas:
 1. Edit schema files in `ent/schema/`
 2. Run `make ent-gen` to regenerate all Ent code
-3. Admin panel code auto-generates for all entities
 
 ## Payment System
 
@@ -157,11 +153,9 @@ Use `middleware.RequirePaidUser(orm)` to protect routes requiring payment:
 ### Development & Testing
 - Use Stripe test cards: `4242 4242 4242 4242` (success)
 - Test environment automatically uses Stripe test mode
-- Payment status visible in admin panel for debugging
 
 ## Important Notes
 
-- Admin panel is dynamically generated - entity constraints must be defined in Ent schemas
 - CSRF protection enabled by default for non-GET requests
 - Static files served from `static/` directory at `/files/` URL prefix
 - Email client is skeleton - must implement `MailClient.send()` method

@@ -1,6 +1,6 @@
 ---
 name: verify-pagode
-description: Launch an isolated Pagode instance (Go + Echo + Inertia/React web app) and drive it through a real headless Chromium the way a user would, capturing screenshots, traces, and SQLite side effects as proof. Use when a change must be shown working in the running app (register, login, chat, profile, uploads, admin panel), not just in `make test`.
+description: Launch an isolated Pagode instance (Go + Echo + Inertia/React web app) and drive it through a real headless Chromium the way a user would, capturing screenshots, traces, and SQLite side effects as proof. Use when a change must be shown working in the running app (register, login, chat, profile, uploads), not just in `make test`.
 ---
 
 # verify-pagode
@@ -40,7 +40,7 @@ Launch refuses to start if the port is already listening and the owner is not a 
 skill started. Never drive a Pagode on a port you did not launch: that is the developer's session
 and its `dbs/main.db`.
 
-Seed an admin (only needed for admin-panel proofs; everything else registers through the UI):
+Seed an admin (only needed for admin chat-moderation proofs; everything else registers through the UI):
 
 ```bash
 scripts/seed-admin.sh              # verify-admin@example.com, prints and stores the password

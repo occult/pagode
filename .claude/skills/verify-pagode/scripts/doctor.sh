@@ -47,7 +47,7 @@ else
   bad "database file $DB_FILE missing"
 fi
 
-[ -f "$CREDS_FILE" ] && ok "admin credentials seeded at $CREDS_FILE" || warn "no seeded admin (scripts/seed-admin.sh) - only needed for admin-panel proofs"
+[ -f "$CREDS_FILE" ] && ok "admin credentials seeded at $CREDS_FILE" || warn "no seeded admin (scripts/seed-admin.sh) - only needed for admin chat-moderation proofs"
 
 if [ -f "$REPO/public/hot" ]; then
   hot="$(cat "$REPO/public/hot")"
