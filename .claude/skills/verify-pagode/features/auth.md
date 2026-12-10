@@ -7,7 +7,7 @@ A visitor creates an account, is signed in immediately, can sign out from the si
 - `auth-register` creates a user from `/user/register` and lands on `/dashboard` signed in.
 - `auth-login` signs an existing user in from `/user/login`.
 - `auth-logout` ends the session from the sidebar user menu and returns to `/`.
-- `auth-guard` answers 401 on `/dashboard`, `/profile/*`, `/files`, `/plans`, `/products`, `/premium`, `/billing`, `/admin/tasks` when signed out.
+- `auth-guard` answers 401 on `/dashboard`, `/profile/*`, `/files`, `/plans`, `/products`, `/premium`, `/billing` when signed out.
 - `auth-forgot` accepts an email on `/user/password` and always confirms with the same message.
 - `auth-verify` marks the account verified when the emailed `/email/verify/:token` link is opened.
 

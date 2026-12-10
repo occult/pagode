@@ -9,7 +9,7 @@ Read this index before driving the app, then use the matching feature file as th
   `http://localhost:18000` with its own database and uploads directory under `tmp/verify-pagode/run/18000/`.
 - `scripts/doctor.sh` exits 0.
 - The database starts empty. Features that need a session register a fresh user through the UI
-  (`scenarios/lib/auth.mjs`); admin-panel proofs seed one admin with `scripts/seed-admin.sh`.
+  (`scenarios/lib/auth.mjs`); admin chat-moderation proofs seed one admin with `scripts/seed-admin.sh`.
 - Never drive an instance this run did not launch.
 
 ## Driving conventions
@@ -45,6 +45,5 @@ It then uses exactly four H2 sections in this order.
 - [Community chat](./chat.md) covers rooms, the WebSocket conversation, guest nicknames, password rooms, and attachments. Scenario: `scenarios/chat-room.mjs`.
 - [Profile settings](./profile-settings.md) covers name/email update, password change, appearance, and account deletion.
 - [File upload](./file-upload.md) covers uploading through `/files` and the on-disk result.
-- [Admin panel](./admin-panel.md) covers the user list, add/edit/delete, the per-entity CRUD pages, and the task monitor.
 
 Unmapped, pending Stripe test keys in `config/config.yaml`: `/plans`, `/products`, `/premium`, `/billing`.

@@ -16,7 +16,6 @@ Pagode is a full-stack web application starter kit with expressive, elegant arch
 - [Powerful ORM](https://pagode.dev/docs/database-and-orm) with Ent code generation.
 - [Built-in authentication](https://pagode.dev/docs/authentication) and session management.
 - [Background job processing](https://pagode.dev/docs/tasks-and-queues) with SQLite queues.
-- [Admin panel](https://pagode.dev/docs/admin-panel) auto-generated for all entities.
 - [Hot reload development](https://pagode.dev/docs/intro) experience.
 
 Pagode is accessible, powerful, and provides tools required for large, robust applications.
@@ -42,7 +41,7 @@ cd pagode
 
 ### Create an Admin Account
 
-To access the admin panel, you need an admin user account. To create your first admin user, use the command-line:
+Admin users can moderate every chat room. To create your first admin user, use the command-line:
 
 ```bash
 make admin email=your@email.com

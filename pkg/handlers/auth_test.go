@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"context"
 	"net/http"
 	"net/url"
 	"strings"
@@ -12,28 +11,15 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestAdmin__RequiresAdmin(t *testing.T) {
-	anon := request(t)
-	anon.setRoute(routenames.AdminDashboard).get().assertStatusCode(http.StatusUnauthorized)
-	anon.setRoute(routenames.AdminEntityList("User")).get().assertStatusCode(http.StatusUnauthorized)
+func TestAuth__LoginOpensDashboard(t *testing.T) {
+	request(t).setRoute(routenames.Dashboard).get().assertStatusCode(http.StatusUnauthorized)
 
-	member, err := tests.CreateUser(c.ORM)
+	user, err := tests.CreateUser(c.ORM)
 	require.NoError(t, err)
-	asMember := loginAs(t, member.Email)
-	asMember.setRoute(routenames.AdminDashboard).get().assertStatusCode(http.StatusUnauthorized)
-	asMember.setRoute(routenames.AdminEntityList("User")).get().assertStatusCode(http.StatusUnauthorized)
 
-	admin, err := tests.CreateUser(c.ORM)
-	require.NoError(t, err)
-	_, err = admin.Update().SetAdmin(true).Save(context.Background())
-	require.NoError(t, err)
-	asAdmin := loginAs(t, admin.Email)
-	asAdmin.setRoute(routenames.AdminDashboard).get().assertStatusCode(http.StatusOK)
-	asAdmin.setRoute(routenames.AdminEntityList("User")).get().assertStatusCode(http.StatusOK)
+	loginAs(t, user.Email).setRoute(routenames.Dashboard).get().assertStatusCode(http.StatusOK)
 }
 
-// loginAs signs in through POST /user/login with the password tests.CreateUser assigns,
-// returning a request whose cookie jar carries the session.
 func loginAs(t *testing.T, email string) *httpRequest {
 	r := request(t)
 	loginURL, err := url.Parse(srv.URL + c.Web.Reverse(routenames.Login))

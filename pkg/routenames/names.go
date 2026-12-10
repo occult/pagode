@@ -1,17 +1,9 @@
 package routenames
 
-import (
-	"fmt"
-)
-
 const (
 	Home                  = "home"
 	Welcome               = "welcome"
 	Dashboard             = "dashboard"
-	AdminDashboard        = "admin_dashboard"
-	AdminUserAdd          = "admin_user_add"
-	AdminUserEdit         = "admin_user_edit"
-	AdminUserDelete       = "admin_user_delete"
 	About                 = "about"
 	Contact               = "contact"
 	ContactSubmit         = "contact.submit"
@@ -32,7 +24,6 @@ const (
 	CacheSubmit           = "cache.submit"
 	Files                 = "files"
 	FilesSubmit           = "files.submit"
-	AdminTasks            = "admin:tasks"
 	ProfileEdit           = "profile.edit"
 	ProfileUpdate         = "profile.update"
 	ProfileDestroy        = "profile.destroy"
@@ -54,31 +45,3 @@ const (
 	ChatUnbanUser         = "chat.unban"
 	ChatDeleteRoom        = "chat.room.delete"
 )
-
-func AdminEntityList(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_list", entityTypeName)
-}
-
-func AdminEntityAdd(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_add", entityTypeName)
-}
-
-func AdminEntityEdit(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_edit", entityTypeName)
-}
-
-func AdminEntityDelete(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_delete", entityTypeName)
-}
-
-func AdminEntityAddSubmit(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_add.submit", entityTypeName)
-}
-
-func AdminEntityEditSubmit(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_edit.submit", entityTypeName)
-}
-
-func AdminEntityDeleteSubmit(entityTypeName string) string {
-	return fmt.Sprintf("admin:%s_delete.submit", entityTypeName)
-}

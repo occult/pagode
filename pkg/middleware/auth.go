@@ -108,21 +108,6 @@ func RequireNoAuthentication(next echo.HandlerFunc) echo.HandlerFunc {
 	}
 }
 
-// RequireAdmin requires that the authenticated user be an admin in order to proceed.
-func RequireAdmin(next echo.HandlerFunc) echo.HandlerFunc {
-	return func(c echo.Context) error {
-		if u := c.Get(context.AuthenticatedUserKey); u != nil {
-			if user, ok := u.(*ent.User); ok {
-				if user.Admin {
-					return next(c)
-				}
-			}
-		}
-
-		return echo.NewHTTPError(http.StatusUnauthorized)
-	}
-}
-
 // RequirePaidUser requires that the authenticated user has either an active subscription
 // or a successful payment intent in order to proceed.
 func RequirePaidUser(db *ent.Client) echo.MiddlewareFunc {

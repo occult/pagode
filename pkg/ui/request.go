@@ -28,9 +28,6 @@ type (
 		// IsAuth stores whether the user is authenticated.
 		IsAuth bool
 
-		// IsAdmin stores whether the user is an admin.
-		IsAdmin bool
-
 		// AuthUser stores the authenticated user.
 		AuthUser *ent.User
 
@@ -83,7 +80,6 @@ func NewRequest(ctx echo.Context) *Request {
 		if user, ok := u.(*ent.User); ok {
 			p.IsAuth = true
 			p.AuthUser = user
-			p.IsAdmin = p.AuthUser.Admin
 		}
 	}
 

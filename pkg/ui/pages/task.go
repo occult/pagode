@@ -26,15 +26,6 @@ func AddTask(ctx echo.Context, form *forms.Task) error {
 				})
 		}),
 		form.Render(r),
-		Iff(r.Htmx.Target != "task", func() Node {
-			return components.Message(
-				"is-warning",
-				"",
-				Group{
-					If(!r.IsAdmin, P(Text("Log in as an admin in order to access the task and queue monitoring UI."))),
-					If(r.IsAdmin, P(Text("View all queued tasks by clicking on the Tasks link in the sidebar."))),
-				})
-		}),
 	}
 
 	return r.Render(layouts.Primary, g)
